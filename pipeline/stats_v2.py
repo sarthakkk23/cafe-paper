@@ -85,7 +85,8 @@ def findings(core, k, parse_hours=None):
         cum = np.r_[0, np.cumsum(asc)] / asc.sum()
         xs = np.linspace(0, 1, 21)
         lorenz = [[_pct(x), _pct(np.interp(x, np.linspace(0, 1, len(cum)), cum))] for x in xs]
-        gini = 1 - 2 * np.trapz(cum, dx=1 / len(asc))
+        trapz = getattr(np, "trapezoid", None) or np.trapz      # numpy 2 renamed trapz to trapezoid
+        gini = 1 - 2 * trapz(cum, dx=1 / len(asc))
         out.append({
             "id": "attention", "value": _pct(top), "unit": "%",
             "headline": "of all Google reviews go to the top 10% of cafés.",

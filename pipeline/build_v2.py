@@ -205,8 +205,7 @@ def contact(pre="", title="Get in touch.", lead=None, bio=True):
     au = CTX["au"]
     intro = ("".join(f"<p>{E(line)}</p>" for line in bio_lines("bio_short"))
              + f'<p><a class="c-more" href="{pre}about/#who">More about me</a></p>') if bio else ""
-    lead = lead or ("Have a question about your café or your street that the data could answer? Ask me. "
-                    "The best questions become the next findings.")
+    lead = lead or "Have a question about your café or street? Ask me. The best ones become findings."
     email = au.get("email", "")
     return f"""<section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="c-intro reveal"><h2 id="contact-h">{E(title)}</h2>{intro}<p>{E(lead)}</p></div>
@@ -295,24 +294,21 @@ def build(mode):
     <canvas class="relief" aria-label="Café density across C-Scheme and Malviya Nagar, sculpted as a relief"></canvas>
     <div class="relief-labels" aria-hidden="true"></div>
     <figure class="relief-still">{pic("jantar-dial", "(max-width: 900px) 100vw, 55vw", eager=True)}</figure>
-    <p class="relief-hint" aria-hidden="true">Drag to turn. The taller the ground, the more cafés stand close together.</p>
-    <p class="relief-note">The marker labelled Jantar Mantar is the stone observatory Jaipur's founder built to measure the sky. It sits just outside the two areas, as a landmark. This page measures the cafés.</p>
+    <p class="relief-hint" aria-hidden="true">Drag to turn. Taller ground, more cafés close together.</p>
+    <p class="relief-note">Jantar Mantar, the old observatory, is marked as a landmark.</p>
   </div>
   <script type="application/json" id="relief-data">{terrain}</script>
 </section>"""
 
     # ---------- intro ----------
     intro = f"""<section class="intro" aria-label="About this record">
-  <p class="lead reveal">I read every café listing in Jaipur's C-Scheme and Malviya Nagar, {E(core)} cafés in all, so you don't have to.
-  Then I tell you, in plain words, what the data says and what it doesn't: what customers reward, where the gaps are, and what a
-  rating really means. I refresh it every month, so the numbers stay current.</p>
+  <p class="lead reveal">I read every café listing in C-Scheme and Malviya Nagar, {E(core)} cafés, so you don't have to.</p>
   <div class="cols">
-    <p class="reveal"><b>Plain words.</b> Each finding is one sentence and one number: a share of cafés, and what it means for yours.</p>
-    <p class="reveal"><b>What it doesn't say.</b> Every finding also says where it stops, so you never read more into it than is there.</p>
-    <p class="reveal"><b>Strong coffee. Stronger evidence.</b> Every figure is stress-tested before it goes up, and each is graded <span class="ev" data-g="3"><i></i><i></i><i></i></span> strong, <span class="ev" data-g="2"><i></i><i></i><i></i></span> moderate
-    or <span class="ev" data-g="1"><i></i><i></i><i></i></span> weak, so you know how far to lean on it.</p>
-    <p class="reveal"><b>Caffeinated, not biased.</b> Independent research by {E(au['name'])}. No platform or café pays to appear,
-    and no café is ever criticised.</p>
+    <p class="reveal"><b>Plain words.</b> One number, one sentence.</p>
+    <p class="reveal"><b>Honest limits.</b> Each finding says where it stops.</p>
+    <p class="reveal"><b>Graded.</b> <span class="ev" data-g="3"><i></i><i></i><i></i></span> strong, <span class="ev" data-g="2"><i></i><i></i><i></i></span> moderate
+    or <span class="ev" data-g="1"><i></i><i></i><i></i></span> weak.</p>
+    <p class="reveal"><b>Independent.</b> No café pays to appear.</p>
   </div>
 </section>"""
 
@@ -327,9 +323,8 @@ def build(mode):
     <p class="fd-num">{f['value']}<small>{E(f['unit'])}</small></p>
     <h3 class="fd-head">{E(f['headline'])}</h3>
     <p class="fd-body">{E(f['body'])}</p>
-    {f'<p class="fd-limit">{E(f["limit"])}</p>' if f.get("limit") else ""}
     <p class="fd-grade">{'<span class="fd-src">Survey</span>' if f.get("source") == "survey" else ""}<span class="ev" data-g="{g}"><i></i><i></i><i></i></span>{E(f['grade'])} evidence{f" · {f['n']:,} cafés" if f.get("base") != "people" and f["n"] >= 100 else ""}</p>
-    <details class="fd-how"><summary>How I know</summary><ul>{how}</ul></details>
+    <details class="fd-how"><summary>{"Where it stops, and how I know" if f.get("limit") else "How I know"}</summary>{f'<p class="fd-limit">{E(f["limit"])}</p>' if f.get("limit") else ""}<ul>{how}</ul></details>
   </div>
   <figure class="fd-chart reveal">{figs.chart(f, 600)}{figs.chart(f, 400)}</figure>
 </article>"""
@@ -344,18 +339,17 @@ def build(mode):
   {body}{after}
 </section>"""
 
-    ch1 = chapter("insights", "Where attention goes.", "Reviews and ratings decide who gets found. Here is how they really behave, no sugar added.",
+    ch1 = chapter("insights", "Where attention goes.", "Reviews and ratings decide who gets found.",
                   ["attention", "ratings", "platforms_rate", "delivery"])
     ch_cust = chapter("customers", "What customers say.",
-                      ("How Jaipur's café-goers choose a café, when they go, and whether they come back: "
-                       "the part no listing and no café's own counter can show.") if SV else "",
+                      "How café-goers choose, and whether they come back." if SV else "",
                       ["survey_word_of_mouth", "survey_the_place", "survey_on_the_fence", "survey_long_stays", "survey_mornings"]) if SV else ""
     band = f"""<figure class="band reveal" data-drift>{pic("hawa-horses", "100vw", prefix=P)}<figcaption>Outside the Hawa Mahal, in the old city.</figcaption></figure>"""
     pair = f"""<section class="pair" aria-label="Mornings in Jaipur">
   <figure class="pair-a reveal" data-drift>{pic("kulhad-chai", "(max-width: 760px) 100vw, 40vw", prefix=P)}<figcaption>Chai in clay kulhads: the city's first order of the day.</figcaption></figure>
   <figure class="pair-b reveal" data-drift>{pic("pink-haveli", "(max-width: 760px) 100vw, 55vw", prefix=P)}<figcaption>A haveli in the Pink City, through neem leaves.</figcaption></figure>
 </section>"""
-    ch2 = chapter("offer", "What cafés offer.", "What is common, what is rare, and what actually goes with being chosen.",
+    ch2 = chapter("offer", "What cafés offer.", "What's common, what's rare, and what goes with being chosen.",
                   ["amenities", "listing_detail", "price", "cs_price_premium", "swiggy_cost_for_two", "menus", "visibility"])
 
     # ---------- the sundial ----------
@@ -519,16 +513,16 @@ def build(mode):
 
 
     # ---------- home: what you'll find, and three findings to start with ----------
-    cards = [("insights/", "Insights", f"What {T.get('scene.venues_tracked', '')} listings and {core} cafés say, each finding in one sentence, with what it means for yours."),
-             ("playbook/", "Playbook", "The most common problems café owners here face, and a practical fix for each, with the maths shown."),
-             ("location/", "Location check", "Pick any spot and read its five-minute walk: cafés, gaps, and who is around to buy coffee."),
-             ("your-cafe/", "Your café", "Set your area, type and numbers; see where you stand. Computed in your browser."),
-             ("best/", "The best", "The cafés doing it best right now, and what each one did right."),
-             ("method/", "Method", "The statistics in plain words, what counts as a café, and the data to download.")]
+    cards = [("insights/", "Insights", f"Every finding from {T.get('scene.venues_tracked', '')} listings."),
+             ("playbook/", "Playbook", "Common café problems, and a fix for each."),
+             ("location/", "Location check", "Any spot's five-minute walk: cafés and gaps."),
+             ("your-cafe/", "Your café", "Your numbers against the area."),
+             ("best/", "The best", "Cafés doing it best, and what they did."),
+             ("method/", "Method", "How it's measured, and the data.")]
     if CTX["updates"]:
         cards.append(("updates/", "Free updates", "Fresh findings on WhatsApp, every month, free."))
     explore = f"""<section class="explore" aria-labelledby="explore-h">
-  <header class="ch-head reveal"><h2 id="explore-h">Find what you came for.</h2><p>Everything here, one click away. Start with the findings, or go straight to your street.</p></header>
+  <header class="ch-head reveal"><h2 id="explore-h">Find what you came for.</h2><p>Start with the findings, or go straight to your street.</p></header>
   <ul class="best-list ex-list">{"".join(f'<li class="reveal"><a href="{u}"><span class="best-name">{E(t)}</span><span class="ex-p">{E(d)}</span><span class="best-go">Open</span></a></li>' for u, t, d in cards)}</ul>
 </section>"""
     picks = [F[x] for x in ("attention", "survey_word_of_mouth" if "survey_word_of_mouth" in F else "platforms_rate", "delivery") if x in F]
@@ -545,8 +539,7 @@ def build(mode):
                 + [("offer", "What cafés offer"), ("day", "When they open"), ("place", "Where they gather")])
     ins_head = f"""<section class="page-head">
   <h1 class="reveal">What the data says.</h1>
-  <p class="page-lede reveal">What {E(core)} cafés in C-Scheme and Malviya Nagar, and the people who choose them, tell us. Each finding is one
-  sentence and one number, with what it means for you, what it doesn't say, and how I know.</p>
+  <p class="page-lede reveal">{E(core)} cafés in C-Scheme and Malviya Nagar. One number per finding, and what it means for yours.</p>
   <nav class="jump reveal" aria-label="On this page">{"".join(f'<a href="#{a}">{E(t)}</a>' for a, t in chapters)}</nav>
 </section>"""
     ch1 = ch1.replace('id="insights"', 'id="insights-attention"').replace('aria-labelledby="insights-h"', 'aria-labelledby="insights-attention-h"').replace('id="insights-h"', 'id="insights-attention-h"')

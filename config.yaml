@@ -18,8 +18,7 @@ site:
     # Sarthak's own words. {cafes} is replaced at build time with the current count of operating cafés.
     # bio_short opens "Get in touch" on the home page; bio_long is the full "Who's behind it" on the About page.
     bio_short:
-      - "I'm Sarthak Oberoi. I grew up in Jaipur, and I study how businesses win and lose in markets like this one."
-      - "I run this on my own, update it every month, and keep the research here free."
+      - "I'm Sarthak Oberoi, a data analyst who grew up in Jaipur. I run this on my own and keep it free."
     bio_long:
       - "I'm Sarthak Oberoi. I grew up in Jaipur, and I study how businesses win and lose in markets like this one."
       - "In any market, someone is ahead of you because they know something you don't. That's the edge. It rarely sits in the big, obvious numbers everyone already watches. It usually hides in the part you'd never think to check: the hour you open, how your listing reads on one app, what a customer mentions in passing. Get a small thing like that right and it compounds. Get it wrong and it quietly costs you, every day, without you ever noticing."

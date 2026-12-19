@@ -185,7 +185,7 @@ def case(title, setup, steps):
       <div class="cs-body"><h3>{E(t)}</h3>{body}</div></li>""" for i, (k, t, body) in enumerate(steps))
     return f"""<section class="cs" aria-labelledby="cs-h">
   <header class="ch-head reveal"><h2 id="cs-h">{E(title)}</h2><p>{setup}</p></header>
-  <ol class="cs-list">{rows}</ol>
+  <details class="pb-fold reveal"><summary>Show the working, step by step</summary><ol class="cs-list">{rows}</ol></details>
 </section>"""
 
 
@@ -199,7 +199,8 @@ def todo(items):
 
 def sources(items):
     rows = "".join(f"<li>{x}</li>" for x in items)
-    return f'<section class="psrc reveal" aria-labelledby="psrc-h"><h2 id="psrc-h">Where the numbers come from.</h2><ul>{rows}</ul></section>'
+    return (f'<section class="psrc reveal" aria-labelledby="psrc-h"><details class="pb-fold"><summary><h2 id="psrc-h">Where the numbers come from.</h2></summary>'
+            f'<ul>{rows}</ul></details></section>')
 
 
 def takeaway(text):

@@ -211,6 +211,13 @@ figure { margin: 0; }
 .fd-how summary::-webkit-details-marker { display: none; }
 .fd-how summary::after { content: "+"; font-weight: 400; font-size: 1.2em; transition: transform .3s var(--ease); }
 .fd-how[open] summary::after { transform: rotate(45deg); }
+.pb-fold > summary { cursor: pointer; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; background: var(--stone); }
+.pb-fold > summary::-webkit-details-marker { display: none; }
+.pb-fold > summary::after { content: "+"; font-weight: 400; font-size: 1.3em; transition: transform .3s var(--ease); }
+.pb-fold[open] > summary::after { transform: rotate(45deg); }
+.pb-fold > summary:hover, .pb-fold > summary:focus-visible { background: var(--ink); color: var(--paper); }
+.pb-fold > summary h2 { display: inline; font-size: inherit; margin: 0; }
+.pb-fold[open] > .cs-list, .pb-fold[open] > ul { margin-top: 20px; }
 .fd-how ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: var(--s-body); line-height: 1.5; }
 .fd-chart { width: 100%; }
 .chart { width: 100%; height: auto; overflow: visible; display: block; }

@@ -89,3 +89,31 @@ entries:
         date: "2026-03-27"
     approved: false
     approved_on: null
+
+  - id: dzurt-malviya-nagar
+    name: "Dzurt"
+    area: "Malviya Nagar"
+    praise: >-
+      Jaipur's first patisserie when it began in 2013, Dzurt opened a patisserie, creamery
+      and café under one roof on JLN Marg in late 2025.
+    sources:
+      - publication: "Restaurant India"
+        title: "Dzurt by Chef Tejasvi Chandela Expands with a New Patisserie-Café in Jaipur"
+        url: "https://www.restaurantindia.in/news/restaurant-india-news-dzurt-by-chef-tejasvi-chandela-expands-with-a-new-patisserie-caf-in-jaipur.n14286"
+        date: "2025-10-31"
+    approved: false
+    approved_on: null
+
+  - id: frozen-fun-gelato
+    name: "Frozen Fun Gelato"
+    area: "C-Scheme"
+    praise: >-
+      Opened its first gelato and dessert café, and its first outlet in Rajasthan, in
+      C-Scheme in August 2025.
+    sources:
+      - publication: "Restaurant India"
+        title: "Frozen Fun Gelato Enters Jaipur with First-Ever Dessert Café Format"
+        url: "https://www.restaurantindia.in/news/restaurant-india-news-frozen-fun-gelato-enters-jaipur-with-first-ever-dessert-caf-format"
+        date: "2025-08-19"
+    approved: false
+    approved_on: null

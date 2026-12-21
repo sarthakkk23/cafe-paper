@@ -373,7 +373,7 @@ def build(cfg, label=None):
             continue
         tot = sum(v)
         n = len(v)
-        bounds = [round(i * n / 10) for i in range(11)]
+        bounds = [i * n // 10 for i in range(11)]          # whole cafés per tenth, rounding down: the same top tenth as the finding
         dec = [sum(v[bounds[i]:bounds[i + 1]]) / tot for i in range(10)]
         att["by_area"][key] = {"n": n, "deciles": [round(100 * d, 1) for d in dec],
                                "top10_share": pct(dec[0]), "median_reviews": int(round(med(v))),

@@ -5,7 +5,7 @@
   "failed_sources": [
    "magicpin"
   ],
-  "generated_at": "2026-10-23T13:37:48+00:00",
+  "generated_at": "2026-12-20T16:10:20+00:00",
   "areas": [
    "C-Scheme",
    "Malviya Nagar"
@@ -839,18 +839,18 @@
     "Both areas": {
      "n": 409,
      "deciles": [
-      68.1,
-      16.0,
-      7.0,
+      67.4,
+      16.4,
+      7.2,
       4.0,
-      2.3,
+      2.4,
       1.3,
       0.7,
       0.4,
       0.2,
       0.0
      ],
-     "top10_share": 68,
+     "top10_share": 67,
      "median_reviews": 82,
      "review_deciles": [
       4,
@@ -868,10 +868,10 @@
      "n": 164,
      "deciles": [
       61.3,
-      19.3,
-      8.0,
-      4.8,
-      3.0,
+      18.6,
+      8.7,
+      4.6,
+      3.2,
       1.8,
       1.1,
       0.5,
@@ -897,8 +897,8 @@
      "deciles": [
       71.3,
       14.7,
-      6.4,
-      3.3,
+      6.2,
+      3.5,
       1.9,
       1.2,
       0.7,
@@ -1129,7 +1129,7 @@
    ]
   },
   "platforms": {
-   "source": "Jaipur Café Index cross-platform match",
+   "source": "The Café Paper cross-platform match",
    "shares": {
     "Google Maps": 80,
     "Zomato": 41,
@@ -25051,8 +25051,8 @@
     {
      "text": "The format has travelled: Town Coffee now appears in both areas I track, Malviya Nagar and C-Scheme.",
      "source": {
-      "publication": "Jaipur Café Index record",
-      "title": "Jaipur Café Index venue census",
+      "publication": "The Café Paper record",
+      "title": "The Café Paper venue census",
       "url": "",
       "date": "2026-10-17"
      }
@@ -25406,7 +25406,7 @@
   "price.allday.mn": "₹500",
   "price.all.cs": "₹700",
   "price.all.mn": "₹500",
-  "attention.top10_share.all": "68%",
+  "attention.top10_share.all": "67%",
   "attention.median_reviews.all": "82",
   "attention.bottom_half_share.all": "3%",
   "attention.top10_share.cs": "61%",

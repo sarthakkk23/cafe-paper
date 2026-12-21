@@ -256,8 +256,9 @@ def findings(core, k, parse_hours=None):
                 zall = c[c.on_zomato == "Y"].dropna(subset=["family_or_kid"])
                 fam = {"share": _pct((zall.family_or_kid == "Y").mean()), "n_all": int(len(zall)), "x": float(np.exp(bf)), "lo": float(np.expm1(flo)), "hi": float(np.expm1(fhi)), "n": int(len(zf))}
                 if flo > 0:
-                    fam_line = (f" The one feature that holds up against similar cafés: the {fam['share']}% that say they're family- or "
-                                f"kid-friendly carry about {fam['x']:.0f}× the reviews.")
+                    fam_line = ((f" Family- or kid-friendly holds up too: the {fam['share']}% that say so carry about {fam['x']:.0f}× the reviews." if lead["holds"] else
+                                 f" The one feature that holds up against similar cafés: the {fam['share']}% that say they're family- or "
+                                 f"kid-friendly carry about {fam['x']:.0f}× the reviews."))
         out.append({
             "id": "amenities", "value": round(1 + lead["raw"] / 100, 1), "unit": "×",
             "headline": "the Google reviews for cafés that list Wi-Fi.",
@@ -270,8 +271,10 @@ def findings(core, k, parse_hours=None):
                     f"{float(np.mean(nfeat[~wf])):.1f} for the rest.",
                     "Similar cafés: a regression on the logarithm of reviews that holds area, café type and price level fixed, "
                     f"so each feature is compared against cafés that are otherwise alike. Wi-Fi: {lead['adj']:+d}% "
-                    f"(95% interval {lead['lo']:+d}% to {lead['hi']:+d}% from 3,000 resamples). The range includes zero, which is the point: "
-                    "once similar cafés are compared, Wi-Fi's own effect can't be told apart from none.",
+                    f"(95% interval {lead['lo']:+d}% to {lead['hi']:+d}% from 3,000 resamples). "
+                    + ("The range includes zero, which is the point: once similar cafés are compared, Wi-Fi's own effect can't be told apart from none."
+                       if not lead["holds"] else
+                       "The range stays above zero, so some of the gap is Wi-Fi itself, but it is far smaller than the raw gap and its lower end is close to none."),
                     "; ".join(f"{x['label']}: {x['raw']:+d}% across all cafés, {x['adj']:+d}% among similar ones" for x in items) + ".",
                     *([f"Family- or kid-friendly, also holding the number of other listed features fixed: {fam['x'] - 1:+.0%} reviews "
                        f"(95% interval {fam['lo']:+.0%} to {fam['hi']:+.0%}), {fam['n']:,} cafés. {fam['share']}% of all {fam['n_all']:,} cafés on Zomato list it."] if fam else []),
@@ -339,7 +342,7 @@ def findings(core, k, parse_hours=None):
                         "compared on a log scale with café type held fixed.",
                         f"C-Scheme {_pct(np.expm1(bp)):+d}% (95% interval {_pct(np.expm1(plo)):+d}% to {_pct(np.expm1(phi)):+d}% from 3,000 resamples). "
                         f"Shuffling the area labels 2,000 times gives a gap this large {pperm:.3f} of the time.",
-                        "It held on the September update too. Zomato recomputed its cost for two in October 2026, so the level is provisional; the gap held on both versions."],
+                        "It held on the September and October updates too. Zomato recomputed its cost for two in October 2026, so the level is provisional; the gap held on both versions."],
                 "chart": {"kind": "bars", "bars": [["C-Scheme", over["C-Scheme"]], ["Malviya Nagar", over["Malviya Nagar"]]],
                           "note": "Share of cafés charging over ₹600 for two"},
                 "n": int(len(pz)),
@@ -369,12 +372,12 @@ def findings(core, k, parse_hours=None):
                          "A fuller listing shows no clear link to reviews among similar cafés, but it costs ten minutes and tells customers what to expect."),
                 "limit": "It doesn't say a fuller listing brings reviews: established cafés may simply have more to list.",
                 "grade": _grade(len(zl), llo > 0, k),
-                "how": [f"Zomato's listed highlights for {len(zl):,} cafés, leaving out the basics nearly every café lists (lunch, dinner, breakfast, "
+                "how": [f"Zomato's listed highlights for {len(za):,} cafés, leaving out the basics nearly every café lists (lunch, dinner, breakfast, "
                         f"indoor seating, takeaway, delivery, vegetarian). The typical café lists {int(np.median(nf))} beyond those. "
                         f"The comparison below uses the {len(zl):,} with a Google review count and a price.",
                         f"Top half against bottom half, with area, café type and price level held fixed: {np.expm1(bl):+.0%} Google reviews "
                         f"(95% interval {np.expm1(llo):+.0%} to {np.expm1(lhi):+.0%} from 3,000 resamples).",
-                        "It held on the September update too. Fuller listings didn't gain reviews faster over three weeks, so this isn't shown to be cause."],
+                        "It held on the September and October updates too. Fuller listings didn't gain reviews faster between those two updates, so this isn't shown to be cause."],
                 "chart": {"kind": "bars", "bars": [["0 to 3 features", _pct(le3)], ["4 to 7", _pct(((nf >= 4) & (nf <= 7)).mean())], ["8 or more", _pct((nf >= 8).mean())]]},
                 "n": int(len(za)),
             })
@@ -395,7 +398,7 @@ def findings(core, k, parse_hours=None):
                 "grade": _grade(len(sz), slo > 0.5 or shi < 0.5, k),
                 "how": [f"The {len(sz):,} cafés with a cost for two on both apps, compared café by café.",
                         f"The share is between {_pct(slo)}% and {_pct(shi)}% (95% Wilson interval). The typical gap is {_pct(gap):+d}%.",
-                        "Swiggy finds fewer of the area's cafés than Zomato, and fewer of them again from one update to the next, so this rests on a smaller base."],
+                        "Swiggy finds fewer of the area's cafés than Zomato, so this rests on a smaller base."],
                 "chart": {"kind": "split", "parts": [["Lower on Swiggy", _pct(lower)], ["Same or higher", 100 - _pct(lower)]]},
                 "n": int(len(sz)),
             })
@@ -428,7 +431,10 @@ def findings(core, k, parse_hours=None):
         "limit": ("It doesn't count apps outside Google Maps, Zomato, Swiggy and magicpin." if (c.on_magicpin == "Y").any() else
                   "It doesn't count apps outside Google Maps, Zomato and Swiggy. magicpin couldn't be read in this update, so it isn't counted."),
             "grade": "Moderate",
-        "how": ["; ".join(f"{_pct((v == 'Y').mean())}% on {name}" for name, v in on.items()) + ".",
+        "how": ["; ".join(f"{_pct((v == 'Y').mean())}% on {name}" for name, v in on.items())
+                + (f"; {_pct((c.on_magicpin == 'Y').mean())}% on magicpin." if (c.on_magicpin == "Y").any() else "."),
+                *([f"magicpin could be read again in this update, so it counts. Counting Google Maps, Zomato and Swiggy alone, "
+                   f"{_pct((sum((v == 'Y').astype(int) for v in on.values()) == 1).mean())}% show up on only one of them."] if (c.on_magicpin == "Y").any() else []),
                 f"Each of the {len(c):,} cafés matched across the platform searches I run on every update.",
                 "Absent means it did not appear in my searches of that platform, which is how a customer browsing the area would miss it too."],
         "chart": {"kind": "split", "parts": [["One app", _pct((npl == 1).mean())], ["Two", _pct((npl == 2).mean())], ["Three or more", _pct((npl >= 3).mean())]]},

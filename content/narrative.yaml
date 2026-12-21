@@ -9,14 +9,14 @@
 #   - Never criticise a café, an area or a type of café. Describe; don't rank people.
 #   - Say what the data can't tell you when it matters (correlation, listed vs real).
 
-written_for_snapshot: "2026-W42"
+written_for_snapshot: "2026-W52"
 
 hero:
   eyebrow: "The Café Paper"
   headline: "Jaipur's café scene, *measured*."
   lede: >-
     {{scene.core_cafes}} operating cafés across C-Scheme and Malviya Nagar, counted,
-    compared and re-measured every month. Every figure here is an aggregate,
+    compared and re-measured with each update. Every figure here is an aggregate,
     with its source and its date.
 
 highlights:
@@ -142,8 +142,7 @@ sections:
         {{amenities.share.wifi}} list Wi-Fi, and {{amenities.share.work_friendly}} call
         themselves work-friendly.
       - >-
-        Pet-friendly and live-music listings are each held by {{amenities.share.pet_friendly}} cafés,
-        and rooftops by {{amenities.share.rooftop}}.
+        Pet-friendly, live-music and rooftop listings are each held by {{amenities.share.rooftop}} cafés.
     chart: amenities_bars
     takeaways:
       owner: >-
@@ -238,7 +237,7 @@ method:
     - title: "Public listings, same method every time"
       text: >-
         Figures come from public café listings on Google Maps, Zomato, Swiggy and magicpin,
-        refreshed every month with the same searches in the same areas.
+        refreshed with the same searches in the same areas at each update.
     - title: "Aggregates only"
       text: >-
         Every number describes a group of cafés. Any group smaller than

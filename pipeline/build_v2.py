@@ -480,19 +480,22 @@ def build(mode):
     survey_line = ('<p class="reveal"><b>The survey.</b> Café-goers answered a short survey I shared online. Each figure is a share of '
                    'everyone who answered, shown with its 95% range in "How I know", and graded Moderate at most. Comparisons between '
                    'groups appear only as early signs, and nobody\'s own words are published.</p>') if SV else ""
+    read_ok = [v for k_, v in src_names.items() if v not in failed]
+    read_list = ", ".join(read_ok[:-1]) + " and " + read_ok[-1] if len(read_ok) > 1 else "".join(read_ok)
+    n_words = {2: "two", 3: "three", 4: "four"}.get(len(read_ok), str(len(read_ok)))
     missing_line = (f"Read on {captured}. " + (f"{' and '.join(failed)} couldn't be read this time, so {'it is' if len(failed) == 1 else 'they are'} "
                     "left out of every figure until it can be read again." if failed else "Every source was read in full."))
     method = f"""<section class="method" id="method" aria-labelledby="method-h">
   <figure class="method-pic reveal">{pic("jantar-field", "(max-width: 760px) 100vw, 60vw", eager=True, prefix=P)}</figure>
   <div class="method-copy"><h1 id="method-h">The methods, in plain words.</h1>
-    <p>Tap a method to see how it works. How the beans get counted: three platforms describe the same café three ways. I read them on the same searches at every update, match them into one record,
+    <p>Tap a method to see how it works. How the beans get counted: {n_words} platforms describe the same café {n_words} ways. I read them on the same searches at every update, match them into one record,
     and publish only what holds for a group. These are the tools behind every figure on this site.</p></div>
   {gl}
   <svg class="many" viewBox="0 0 1200 270" role="img" aria-label="Scattered platform listings compressed into one ordered record"
        data-listings="{listings or 0}" data-venues="{(I.get('method') or {}).get('venues', 0)}"></svg>
   <div class="method-cols method-cols-4">
-    <p><b>Gather.</b> {E(T.get('method.listings', '—'))} platform listings in the latest update, from identical searches of Google Maps, Zomato and
-    Swiggy, run at a person's pace, and stopped whenever a site turns visitors away.</p>
+    <p><b>Gather.</b> {E(T.get('method.listings', '—'))} platform listings in the latest update, from identical searches of {read_list},
+    run at a person's pace, and stopped whenever a site turns visitors away.</p>
     <p><b>Match.</b> One record of {E(T.get('scene.venues_tracked', ''))} venues with permanent IDs, matched by name and distance.</p>
     <p><b>Publish.</b> Aggregates only. Any group under {k} cafés is withheld; a café is named only to credit it, never next to its
     ratings, reviews or prices. <a href="../data/insights.json" download>Download the figures</a>.</p>

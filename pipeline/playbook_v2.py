@@ -429,10 +429,14 @@ def pages(I, F, L, k, core, pre):
                  "Volume is what makes a rating hard to knock over.</p>")(round(10 * (avg - float(r1(hits[0][1])))), round(10 * (avg - float(r1((avg * target + 1) / (target + 1))))))),
     ]
     if share1 is not None and med_pw is not None:
+        pace_line = (f"the typical café gained {med_pw:.1f} new Google reviews a week" if med_pw >= 0.05 else
+                     "most cafés gained no new Google review at all" if (mom.get("share_gaining") or 0) < 50 else
+                     "the typical café gained almost no new Google reviews")
+        span_ = "a few weeks" if (days_ or 0) >= 21 else f"only {days_} days"
         steps.append(("m", "What pace is realistic here",
-                      f"<p>Between my last two updates, {days_} days apart, the typical café gained {med_pw:.1f} new Google reviews a week, and only "
+                      f"<p>Between my last two updates, {days_} days apart, {pace_line}, and only "
                       f"<b>{share1}%</b> gained one a week or more. So one review a week is a strong pace here: it beats about {100 - share1}% of cafés. "
-                      "It's one stretch of a few weeks, so treat it as a guide.</p>"))
+                      f"It's one stretch of {span_}, so treat it as a guide.</p>"))
     wm = SVF.get("survey_word_of_mouth")
     if wm:
         sign = (f" One early sign: people who heard about a café from a friend were more than twice as likely to say they'd definitely go back "

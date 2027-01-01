@@ -235,6 +235,14 @@ def findings(core, k, parse_hours=None):
                           "holds": bool(lo > 0 or hi < 0)})
         items.sort(key=lambda x: -x["raw"])
         lead = next(x for x in items if x["label"].startswith("Wi-Fi"))
+        # a resampled range that only just clears zero can flip with the random seed, so Wi-Fi counts as holding
+        # only if a second method with no randomness (robust HC3 standard errors) clears zero too
+        Q = np.linalg.pinv(Xm.T @ Xm)
+        u = (y - Xm @ beta) / (1 - np.einsum("ij,jk,ik->i", Xm, Q, Xm))
+        se1 = float(np.sqrt((Q @ (Xm.T * u ** 2) @ Xm @ Q)[1, 1]))
+        lo2, hi2 = (_pct(np.expm1(beta[1] + s_ * 1.96 * se1)) for s_ in (-1, 1))
+        close_call = lead["holds"] and lead["adj"] > 0 and lo2 <= 0
+        lead["holds"] = bool(lead["holds"] and not close_call)
         held = [x["label"].lower() for x in items if x["holds"]]
         nfeat = np.column_stack(list(flags.values())).sum(1)
         others = lambda m: float(np.mean(nfeat[m] - 1))
@@ -256,13 +264,15 @@ def findings(core, k, parse_hours=None):
                 zall = c[c.on_zomato == "Y"].dropna(subset=["family_or_kid"])
                 fam = {"share": _pct((zall.family_or_kid == "Y").mean()), "n_all": int(len(zall)), "x": float(np.exp(bf)), "lo": float(np.expm1(flo)), "hi": float(np.expm1(fhi)), "n": int(len(zf))}
                 if flo > 0:
-                    fam_line = ((f" Family- or kid-friendly holds up too: the {fam['share']}% that say so carry about {fam['x']:.0f}× the reviews." if lead["holds"] else
+                    fam_line = ((f" Family- or kid-friendly holds up too: the {fam['share']}% that say so carry about {fam['x']:.1f}× the reviews." if lead["holds"] else
+                                 f" Family- or kid-friendly does hold up: the {fam['share']}% that say so carry about {fam['x']:.1f}× the reviews." if close_call else
                                  f" The one feature that holds up against similar cafés: the {fam['share']}% that say they're family- or "
-                                 f"kid-friendly carry about {fam['x']:.0f}× the reviews."))
+                                 f"kid-friendly carry about {fam['x']:.1f}× the reviews."))
         out.append({
             "id": "amenities", "value": round(1 + lead["raw"] / 100, 1), "unit": "×",
             "headline": "the Google reviews for cafés that list Wi-Fi.",
-            "body": (("Against similar cafés, that gap can't be told from none: Wi-Fi tends to come with everything else." if not lead["holds"]
+            "body": (("Against similar cafés the gap shrinks, and what's left is too close to call: Wi-Fi tends to come with everything else." if close_call
+                      else "Against similar cafés, that gap can't be told from none: Wi-Fi tends to come with everything else." if not lead["holds"]
                       else "Against similar cafés, part of that gap holds: some of it is Wi-Fi itself.") + fam_line),
             "limit": "It doesn't say Wi-Fi is worthless; customers may still choose a café for it.",
             "grade": "Moderate",
@@ -272,7 +282,9 @@ def findings(core, k, parse_hours=None):
                     "Similar cafés: a regression on the logarithm of reviews that holds area, café type and price level fixed, "
                     f"so each feature is compared against cafés that are otherwise alike. Wi-Fi: {lead['adj']:+d}% "
                     f"(95% interval {lead['lo']:+d}% to {lead['hi']:+d}% from 3,000 resamples). "
-                    + ("The range includes zero, which is the point: once similar cafés are compared, Wi-Fi's own effect can't be told apart from none."
+                    + (f"That only just clears zero, and a second, stricter method doesn't ({lo2:+d}% to {hi2:+d}%), so I don't count it as a clear effect."
+                       if close_call else
+                       "The range includes zero, which is the point: once similar cafés are compared, Wi-Fi's own effect can't be told apart from none."
                        if not lead["holds"] else
                        "The range stays above zero, so some of the gap is Wi-Fi itself, but it is far smaller than the raw gap and its lower end is close to none."),
                     "; ".join(f"{x['label']}: {x['raw']:+d}% across all cafés, {x['adj']:+d}% among similar ones" for x in items) + ".",

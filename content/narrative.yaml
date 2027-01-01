@@ -9,7 +9,7 @@
 #   - Never criticise a café, an area or a type of café. Describe; don't rank people.
 #   - Say what the data can't tell you when it matters (correlation, listed vs real).
 
-written_for_snapshot: "2026-W52"
+written_for_snapshot: "2026-W53"
 
 hero:
   eyebrow: "The Café Paper"
@@ -77,8 +77,8 @@ sections:
         {{price.coffee.mn}} in Malviya Nagar. All-day cafés follow the same pattern,
         {{price.allday.cs}} against {{price.allday.mn}}.
       - >-
-        Malviya Nagar's band sits lower for coffee-led and all-day cafés. Bakeries are the
-        exception this time, on a thin sample.
+        Malviya Nagar's typical price sits lower for coffee-led and all-day cafés. For bakeries
+        the two areas are close, on a thin sample.
       - >-
         Zomato's cost-for-two figures shifted unusually between snapshots, so treat these bands as
         provisional until the next two runs confirm them.
@@ -142,7 +142,8 @@ sections:
         {{amenities.share.wifi}} list Wi-Fi, and {{amenities.share.work_friendly}} call
         themselves work-friendly.
       - >-
-        Pet-friendly, live-music and rooftop listings are each held by {{amenities.share.rooftop}} cafés.
+        Rooftops are listed by {{amenities.share.rooftop}} of them. Pet-friendly and live-music listings are
+        each held by {{amenities.share.pet_friendly}} cafés.
     chart: amenities_bars
     takeaways:
       owner: >-
@@ -193,7 +194,7 @@ timemachine:
       t: "of C-Scheme cafés gained reviews, against {{changes.share_gaining.mn}} in Malviya Nagar, mostly because C-Scheme cafés start with more reviews."
     - k: "Closed or missing"
       v: "{{changes.closed}}"
-      t: "cafés are now listed as closed, and {{changes.not_found}} confirmed café couldn't be found. They stay on the record; after four misses in a row we flag them."
+      t: "cafés are now listed as closed, and {{changes.not_found}} confirmed cafés couldn't be found. They stay on the record; after four misses in a row we flag them."
   cards_first: []
   note: >-
     Movement is measured on the same searches each run. A café counts as new only when Zomato lists it or two

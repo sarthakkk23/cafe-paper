@@ -117,3 +117,32 @@ entries:
         date: "2025-08-19"
     approved: false
     approved_on: null
+
+  - id: curious-life-asia-pacific-2026
+    name: "Curious Life Coffee Roasters"
+    area: "C-Scheme"
+    praise: >-
+      Its café on Sarojini Marg was named on the Asia-Pacific list of The World's 100 Best
+      Coffee Shops for 2026, one of eight cafés from India.
+    sources:
+      - publication: "Time Out India"
+        title: "Eight Indian cafes are on Asia-Pacific's 100 Best Coffee Shops List 2026"
+        url: "https://www.timeout.com/india/news/eight-indian-cafes-are-on-asia-pacifics-100-best-coffee-shops-list-2026-111326"
+        date: "2026-11-13"
+    approved: false
+    approved_on: null
+
+  - id: jacobs-brew-house
+    name: "Jacob's Brew House"
+    area: "Malviya Nagar"
+    praise: >-
+      Opened in early 2026 as an all-day café with a specialty coffee programme led by UAE
+      Barista Champion Sonam Dorje Sherpa, in rooms inspired by Sir Samuel Swinton Jacob,
+      an architect tied to Jaipur's heritage.
+    sources:
+      - publication: "Restaurant India"
+        title: "Jacob's Brew House Opens in Jaipur, Introducing a Design-Led Specialty Coffee Café"
+        url: "https://www.restaurantindia.in/news/restaurant-india-news-jacob-s-brew-house-opens-in-jaipur-introducing-a-design-led-specialty-coffee.n15452"
+        date: "2026-03-06"
+    approved: false
+    approved_on: null
